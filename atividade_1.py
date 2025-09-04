@@ -1,8 +1,5 @@
-# atividade_1.py
-# Autor: [Seu Nome]
-# Objetivo: Construir árvores de expressões matemáticas fixas e randômicas
-# Linguagem: Python
-# Biblioteca: graphviz (para visualização)
+# Pietro Moreira Abreu Pestana 
+# 078414
 
 import random
 from graphviz import Digraph
@@ -50,14 +47,12 @@ def build_fixed_tree():
     return root
 
 
-# -------------------------------
 # Árvore com Valores Randômicos
-# -------------------------------
+
 def build_random_tree():
     operators = ["+", "-", "*", "/"]
-    # gerar pelo menos 3 operandos
     nums = [random.randint(1, 20) for _ in range(3)]
-    # montar uma expressão simples como ((a op b) op c)
+
     left = Node(random.choice(operators), Node(nums[0]), Node(nums[1]))
     root = Node(random.choice(operators), left, Node(nums[2]))
     return root
